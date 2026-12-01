@@ -1,6 +1,6 @@
 ---
 name: manage-canon-spatial-continuity
-description: Maintain versioned 3D setting, scene connections, route time budgets and novel bindings. Use for 空间连续性、地点关系、追逐、跨层移动 and simultaneous actions; do not turn work coordinates into confirmed canon.
+description: Plan and verify 空间规划、空间连续性、地点关系、跨层移动 and simultaneous actions. Bind versioned layouts, routes and timing to the current episode source, including state-machine-generated screenplays.
 ---
 
 # 空间与时间连续性
@@ -8,6 +8,10 @@ description: Maintain versioned 3D setting, scene connections, route time budget
 维护人物在哪里、能否到达、何时到达，以及更改会影响什么。空间计算是正文背后的约束，不是角色应念出的参数表。
 
 ## 数据入口
+
+采用连续性状态机的项目可以让空间规划追随系统导出的本集当前稿。向项目方确认剧本阅读件目录，从 `索引.json` 按项目、版本线与集 ID 找到 `当前.md` 和该集 `contentHead`。首次处理该集时读当前稿，对照文件头的项目、集与 head；同一聊天已读且本集版本一致可复用。当前稿内按已生效的场次、事件、状态变化、逐字对白和作者确认处理；文末登记原文只在与更新兼容时补充，候选、旧意见和未定空间按各自状态保留。旧独立剧本、小说、导演稿仅供溯源，前集空间模型仅继承相容的几何。
+
+在局部版本记录本集阅读件路径、项目与集 ID、contentHead、阅读件 SHA-256，以及关键布局的场次或事件依据。发布前复核同集索引与文件；若已更新，先比对受影响场次再冻结。当前稿缺失或版本不相符时，先用项目的正式只读查询或导出入口核实并恢复对应阅读件。工作尺寸、落点和路线估算单独注明，空间规划沿用所据剧本的作者接受状态。
 
 使用者明确项目空间目录和正式文本目录。存在 `current.json` 时先按它加载当前全局/局部版本，不根据修改时间或最高版本号猜。注册表与文本来源都属于项目数据，不由技能默认定位个人文件。
 
@@ -29,7 +33,7 @@ description: Maintain versioned 3D setting, scene connections, route time budget
 
 地点 ID稳定，已被作品引用的版本冻结。另建修订快照，检查后原子更新当前指针。受影响章节、连接和派生文件标待复核，不能只改 hash 消除警报。
 
-记录小说 hash、全局/局部版本与数据 hash，可放文本元数据或独立关联文件。接受某章不自动确认全城其他工作数值。剧本、导演与资产继承同一空间基准，不能各自发明出口、层高或时间。
+记录实际采用的剧情来源、全局/局部版本与数据 hash，可放文本元数据或独立关联文件。接受某章不自动确认全城其他工作数值。剧本、导演与资产继承同一空间基准，不能各自发明出口、层高或时间。
 
 导演关键移动说明起终点、实际路线、约距离与约用时，结合绕行、装备、重力、伤势及停稳动作；估算用范围。剪辑省略缩短画面，不缩短故事实际经过时间。
 

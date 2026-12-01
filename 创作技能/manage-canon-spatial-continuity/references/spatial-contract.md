@@ -27,7 +27,7 @@
 - `contracts`：下述连接与行程。
 - `provenance`：来源分组和小说关联；JSON 内包含 `sources[]`、`bindings[]`。
 
-来源项保存 `path / sha256 / role / episodes`。`role` 可为 `canon`、`index`、`historical_input`；共享设定的 episodes 为空数组，表示影响域待按差异确定。历史输入丢失只影响追溯，不把已被替换的小说当当前正文。小说关联项保存 `episode / novel{path,sha256,version,status} / global_version / global_sha256 / local_version / local_sha256 / scene_ids`。路径可以绝对，也可相对注册根目录；不要复制小说到空间目录另立正文。
+来源项保存 `path / sha256 / role / episodes`。`role` 可为 `canon`、`index`、`historical_input`；共享设定的 episodes 为空数组，表示影响域待按差异确定。历史输入丢失只影响追溯，不把已被替换的小说当当前正文。小说关联项保存 `episode / novel{path,sha256,version,status} / global_version / global_sha256 / local_version / local_sha256 / scene_ids`。采用状态机的集以 `reading{path,sha256,version,status,index_path,projectId,episodeId,contentHead}` 替换该关联项的 `novel`。索引内的相对路径以索引文件所在目录为基准，关联项中的相对路径以注册根目录为基准。核验本集索引行和阅读件字节，保留事件依据与工作推断的区分。路径可以绝对，也可相对注册根目录；不要复制小说到空间目录另立正文。
 
 `contracts` 保存：
 

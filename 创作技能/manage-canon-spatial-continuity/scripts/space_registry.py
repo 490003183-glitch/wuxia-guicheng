@@ -213,7 +213,28 @@ def audit(pointer, episode=None):
     for binding in p['bindings']:
         if episode is not None and binding['episode'] != episode:
             continue
-        load_ref(binding['novel'], f"novel EP{binding['episode']}", False)
+        if 'reading' in binding:
+            ref = binding['reading']
+            load_ref(ref, f"state-machine reading EP{binding['episode']}", False)
+            index_path = resolve(root, ref['index_path'])
+            if not index_path.is_file():
+                issue('ERROR', 'MISSING_READING_INDEX', str(index_path))
+            else:
+                index = read(index_path)
+                checked.append(str(index_path))
+                entries = [entry for entry in index['entries'] if entry.get('episodeId') == ref['episodeId']]
+                if len(entries) != 1:
+                    issue('STALE', 'EPISODE_READING_CHANGED', ref['episodeId'])
+                else:
+                    entry = entries[0]
+                    indexed_path = entry.get('path')
+                    if (index.get('projectId') != ref['projectId']
+                            or entry.get('contentHead') != ref['contentHead']
+                            or not indexed_path
+                            or resolve(index_path.parent, indexed_path).resolve() != resolve(root, ref['path']).resolve()):
+                        issue('STALE', 'EPISODE_READING_CHANGED', ref['episodeId'])
+        else:
+            load_ref(binding['novel'], f"novel EP{binding['episode']}", False)
         if binding['global_version'] != g['version'] or binding['global_sha256'] != registry['global']['sha256']:
             issue('STALE', 'NOVEL_GLOBAL_BINDING', str(binding['episode']))
         pair = local_data.get(binding['episode'])
@@ -269,7 +290,8 @@ def impact(pointer, node_ids, candidate=None):
     bindings = [b for b in p['bindings'] if b['episode'] in affected or changed.intersection(b['scene_ids'])]
     return dict(status='REVIEW_REQUIRED' if affected else 'NO_LISTED_DEPENDENCIES',
                 changed_nodes=sorted(changed), global_geometry_changed=geometry_change,
-                affected_episodes=sorted(affected), affected_novels=[b['novel'] for b in bindings],
+                affected_episodes=sorted(affected), affected_novels=[b['novel'] for b in bindings if 'novel' in b],
+                affected_readings=[b['reading'] for b in bindings if 'reading' in b],
                 limitation='Listed dependencies only; local-edge changes should pass their endpoint IDs. No files were changed.')
 
 
