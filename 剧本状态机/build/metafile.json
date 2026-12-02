@@ -1,0 +1,1325 @@
+{
+  "inputs": {
+    "node_modules/react/cjs/react.production.js": {
+      "bytes": 18040,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/react/index.js": {
+      "bytes": 186,
+      "imports": [
+        {
+          "path": "node_modules/react/cjs/react.production.js",
+          "kind": "require-call",
+          "original": "./cjs/react.production.js"
+        }
+      ],
+      "format": "cjs"
+    },
+    "src/v2/dialogue.ts": {
+      "bytes": 2184,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/v2/labels.ts": {
+      "bytes": 4061,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/react/cjs/react-jsx-runtime.production.js": {
+      "bytes": 976,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/react/jsx-runtime.js": {
+      "bytes": 210,
+      "imports": [
+        {
+          "path": "node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "require-call",
+          "original": "./cjs/react-jsx-runtime.production.js"
+        }
+      ],
+      "format": "cjs"
+    },
+    "src/v2/dialogue-ui.tsx": {
+      "bytes": 5501,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/v2/dialogue.ts",
+          "kind": "import-statement",
+          "original": "./dialogue"
+        },
+        {
+          "path": "src/v2/labels.ts",
+          "kind": "import-statement",
+          "original": "./labels"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/subjects.ts": {
+      "bytes": 2735,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/v2/title-audit.ts": {
+      "bytes": 973,
+      "imports": [],
+      "format": "esm"
+    },
+    "samples/公开全剧.json": {
+      "bytes": 2486055,
+      "imports": []
+    },
+    "src/v2/deadline.ts": {
+      "bytes": 328,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/v2/edit-timeline.ts": {
+      "bytes": 14962,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/v2/dependencies.ts": {
+      "bytes": 3232,
+      "imports": [
+        {
+          "path": "./temporal",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/anchors.ts": {
+      "bytes": 3429,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/v2/core.ts": {
+      "bytes": 22230,
+      "imports": [
+        {
+          "path": "src/v2/deadline.ts",
+          "kind": "import-statement",
+          "original": "./deadline"
+        },
+        {
+          "path": "src/v2/dialogue.ts",
+          "kind": "import-statement",
+          "original": "./dialogue"
+        },
+        {
+          "path": "src/v2/edit-timeline.ts",
+          "kind": "import-statement",
+          "original": "./edit-timeline"
+        },
+        {
+          "path": "src/v2/dependencies.ts",
+          "kind": "import-statement",
+          "original": "./dependencies"
+        },
+        {
+          "path": "src/v2/anchors.ts",
+          "kind": "import-statement",
+          "original": "./anchors"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/actions.ts": {
+      "bytes": 3445,
+      "imports": [
+        {
+          "path": "src/v2/core.ts",
+          "kind": "import-statement",
+          "original": "./core"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/reviews.ts": {
+      "bytes": 2212,
+      "imports": [
+        {
+          "path": "src/v2/core.ts",
+          "kind": "import-statement",
+          "original": "./core"
+        },
+        {
+          "path": "src/v2/dependencies.ts",
+          "kind": "import-statement",
+          "original": "./dependencies"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/workflow-ui.tsx": {
+      "bytes": 6220,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/v2/actions.ts",
+          "kind": "import-statement",
+          "original": "./actions"
+        },
+        {
+          "path": "src/v2/reviews.ts",
+          "kind": "import-statement",
+          "original": "./reviews"
+        },
+        {
+          "path": "src/v2/core.ts",
+          "kind": "import-statement",
+          "original": "./core"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "samples/two-episodes.json": {
+      "bytes": 4387,
+      "imports": []
+    },
+    "src/v2/replay-client.ts": {
+      "bytes": 4066,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/v2/deadline.ts",
+          "kind": "import-statement",
+          "original": "./deadline"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/refresh-view.ts": {
+      "bytes": 1874,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/v2/editorial-ui.tsx": {
+      "bytes": 13553,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/v2/edit-timeline.ts",
+          "kind": "import-statement",
+          "original": "./edit-timeline"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/react-dom/cjs/react-dom.production.js": {
+      "bytes": 7326,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "require-call",
+          "original": "react"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/react-dom/index.js": {
+      "bytes": 1359,
+      "imports": [
+        {
+          "path": "node_modules/react-dom/cjs/react-dom.production.js",
+          "kind": "require-call",
+          "original": "./cjs/react-dom.production.js"
+        }
+      ],
+      "format": "cjs"
+    },
+    "src/v2/state-chat.css": {
+      "bytes": 3702,
+      "imports": []
+    },
+    "src/v2/state-chat.tsx": {
+      "bytes": 14312,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/react-dom/index.js",
+          "kind": "import-statement",
+          "original": "react-dom"
+        },
+        {
+          "path": "src/v2/state-chat.css",
+          "kind": "import-statement",
+          "original": "./state-chat.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/timeline-board.tsx": {
+      "bytes": 18202,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/v2/edit-timeline.ts",
+          "kind": "import-statement",
+          "original": "./edit-timeline"
+        },
+        {
+          "path": "src/v2/labels.ts",
+          "kind": "import-statement",
+          "original": "./labels"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/timeline.css": {
+      "bytes": 7543,
+      "imports": []
+    },
+    "src/v2/coverage.ts": {
+      "bytes": 1330,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/v2/series.ts": {
+      "bytes": 11504,
+      "imports": [
+        {
+          "path": "src/v2/core.ts",
+          "kind": "import-statement",
+          "original": "./core"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/temporal.ts": {
+      "bytes": 2521,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/v2/provenance.ts": {
+      "bytes": 3505,
+      "imports": [
+        {
+          "path": "src/v2/anchors.ts",
+          "kind": "import-statement",
+          "original": "./anchors"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/engine.ts": {
+      "bytes": 10763,
+      "imports": [
+        {
+          "path": "src/v2/subjects.ts",
+          "kind": "import-statement",
+          "original": "./subjects"
+        },
+        {
+          "path": "src/v2/dependencies.ts",
+          "kind": "import-statement",
+          "original": "./dependencies"
+        },
+        {
+          "path": "src/v2/series.ts",
+          "kind": "import-statement",
+          "original": "./series"
+        },
+        {
+          "path": "src/v2/core.ts",
+          "kind": "import-statement",
+          "original": "./core"
+        },
+        {
+          "path": "src/v2/temporal.ts",
+          "kind": "import-statement",
+          "original": "./temporal"
+        },
+        {
+          "path": "src/v2/provenance.ts",
+          "kind": "import-statement",
+          "original": "./provenance"
+        },
+        {
+          "path": "src/v2/edit-timeline.ts",
+          "kind": "import-statement",
+          "original": "./edit-timeline"
+        },
+        {
+          "path": "src/v2/core.ts",
+          "kind": "import-statement",
+          "original": "./core"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/global-engine.ts": {
+      "bytes": 12448,
+      "imports": [
+        {
+          "path": "src/v2/deadline.ts",
+          "kind": "import-statement",
+          "original": "./deadline"
+        },
+        {
+          "path": "src/v2/engine.ts",
+          "kind": "import-statement",
+          "original": "./engine"
+        },
+        {
+          "path": "src/v2/core.ts",
+          "kind": "import-statement",
+          "original": "./core"
+        },
+        {
+          "path": "src/v2/temporal.ts",
+          "kind": "import-statement",
+          "original": "./temporal"
+        },
+        {
+          "path": "src/v2/dependencies.ts",
+          "kind": "import-statement",
+          "original": "./dependencies"
+        },
+        {
+          "path": "src/v2/provenance.ts",
+          "kind": "import-statement",
+          "original": "./provenance"
+        },
+        {
+          "path": "src/v2/series.ts",
+          "kind": "import-statement",
+          "original": "./series"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/management.ts": {
+      "bytes": 9214,
+      "imports": [
+        {
+          "path": "src/v2/subjects.ts",
+          "kind": "import-statement",
+          "original": "./subjects"
+        },
+        {
+          "path": "src/v2/core.ts",
+          "kind": "import-statement",
+          "original": "./core"
+        },
+        {
+          "path": "src/v2/engine.ts",
+          "kind": "import-statement",
+          "original": "./engine"
+        },
+        {
+          "path": "src/v2/actions.ts",
+          "kind": "import-statement",
+          "original": "./actions"
+        },
+        {
+          "path": "src/v2/reviews.ts",
+          "kind": "import-statement",
+          "original": "./reviews"
+        },
+        {
+          "path": "src/v2/global-engine.ts",
+          "kind": "import-statement",
+          "original": "./global-engine"
+        },
+        {
+          "path": "src/v2/series.ts",
+          "kind": "import-statement",
+          "original": "./series"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/series-ui.tsx": {
+      "bytes": 15090,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/v2/coverage.ts",
+          "kind": "import-statement",
+          "original": "./coverage"
+        },
+        {
+          "path": "src/v2/engine.ts",
+          "kind": "import-statement",
+          "original": "./engine"
+        },
+        {
+          "path": "src/v2/series.ts",
+          "kind": "import-statement",
+          "original": "./series"
+        },
+        {
+          "path": "src/v2/management.ts",
+          "kind": "import-statement",
+          "original": "./management"
+        },
+        {
+          "path": "src/v2/labels.ts",
+          "kind": "import-statement",
+          "original": "./labels"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/scheduler/cjs/scheduler.production.js": {
+      "bytes": 10181,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/scheduler/index.js": {
+      "bytes": 194,
+      "imports": [
+        {
+          "path": "node_modules/scheduler/cjs/scheduler.production.js",
+          "kind": "require-call",
+          "original": "./cjs/scheduler.production.js"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/react-dom/cjs/react-dom-client.production.js": {
+      "bytes": 625168,
+      "imports": [
+        {
+          "path": "node_modules/scheduler/index.js",
+          "kind": "require-call",
+          "original": "scheduler"
+        },
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "require-call",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/react-dom/index.js",
+          "kind": "require-call",
+          "original": "react-dom"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/react-dom/client.js": {
+      "bytes": 1373,
+      "imports": [
+        {
+          "path": "node_modules/react-dom/cjs/react-dom-client.production.js",
+          "kind": "require-call",
+          "original": "./cjs/react-dom-client.production.js"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/react-compiler-runtime/dist/index.js": {
+      "bytes": 12327,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "require-call",
+          "original": "react"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/classcat/index.js": {
+      "bytes": 410,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/d3-dispatch/dist/d3-dispatch.mjs": {
+      "bytes": 2812,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/d3-selection/dist/d3-selection.mjs": {
+      "bytes": 27171,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/d3-drag/dist/d3-drag.mjs": {
+      "bytes": 7663,
+      "imports": [
+        {
+          "path": "node_modules/d3-dispatch/dist/d3-dispatch.mjs",
+          "kind": "import-statement",
+          "original": "d3-dispatch"
+        },
+        {
+          "path": "node_modules/d3-selection/dist/d3-selection.mjs",
+          "kind": "import-statement",
+          "original": "d3-selection"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/d3-color/dist/d3-color.mjs": {
+      "bytes": 16557,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/d3-interpolate/dist/d3-interpolate.mjs": {
+      "bytes": 15012,
+      "imports": [
+        {
+          "path": "node_modules/d3-color/dist/d3-color.mjs",
+          "kind": "import-statement",
+          "original": "d3-color"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/d3-timer/dist/d3-timer.mjs": {
+      "bytes": 3738,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/d3-ease/dist/d3-ease.mjs": {
+      "bytes": 5184,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/d3-transition/dist/d3-transition.mjs": {
+      "bytes": 25382,
+      "imports": [
+        {
+          "path": "node_modules/d3-selection/dist/d3-selection.mjs",
+          "kind": "import-statement",
+          "original": "d3-selection"
+        },
+        {
+          "path": "node_modules/d3-dispatch/dist/d3-dispatch.mjs",
+          "kind": "import-statement",
+          "original": "d3-dispatch"
+        },
+        {
+          "path": "node_modules/d3-timer/dist/d3-timer.mjs",
+          "kind": "import-statement",
+          "original": "d3-timer"
+        },
+        {
+          "path": "node_modules/d3-interpolate/dist/d3-interpolate.mjs",
+          "kind": "import-statement",
+          "original": "d3-interpolate"
+        },
+        {
+          "path": "node_modules/d3-color/dist/d3-color.mjs",
+          "kind": "import-statement",
+          "original": "d3-color"
+        },
+        {
+          "path": "node_modules/d3-ease/dist/d3-ease.mjs",
+          "kind": "import-statement",
+          "original": "d3-ease"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/d3-zoom/dist/d3-zoom.mjs": {
+      "bytes": 17634,
+      "imports": [
+        {
+          "path": "node_modules/d3-dispatch/dist/d3-dispatch.mjs",
+          "kind": "import-statement",
+          "original": "d3-dispatch"
+        },
+        {
+          "path": "node_modules/d3-drag/dist/d3-drag.mjs",
+          "kind": "import-statement",
+          "original": "d3-drag"
+        },
+        {
+          "path": "node_modules/d3-interpolate/dist/d3-interpolate.mjs",
+          "kind": "import-statement",
+          "original": "d3-interpolate"
+        },
+        {
+          "path": "node_modules/d3-selection/dist/d3-selection.mjs",
+          "kind": "import-statement",
+          "original": "d3-selection"
+        },
+        {
+          "path": "node_modules/d3-transition/dist/d3-transition.mjs",
+          "kind": "import-statement",
+          "original": "d3-transition"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@xyflow/system/dist/index.js": {
+      "bytes": 145206,
+      "imports": [
+        {
+          "path": "node_modules/d3-drag/dist/d3-drag.mjs",
+          "kind": "import-statement",
+          "original": "d3-drag"
+        },
+        {
+          "path": "node_modules/d3-selection/dist/d3-selection.mjs",
+          "kind": "import-statement",
+          "original": "d3-selection"
+        },
+        {
+          "path": "node_modules/d3-zoom/dist/d3-zoom.mjs",
+          "kind": "import-statement",
+          "original": "d3-zoom"
+        },
+        {
+          "path": "node_modules/d3-interpolate/dist/d3-interpolate.mjs",
+          "kind": "import-statement",
+          "original": "d3-interpolate"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/zustand/esm/vanilla.mjs": {
+      "bytes": 1001,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/zustand/esm/react.mjs": {
+      "bytes": 703,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/zustand/esm/vanilla.mjs",
+          "kind": "import-statement",
+          "original": "zustand/vanilla"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/zustand/esm/index.mjs": {
+      "bytes": 64,
+      "imports": [
+        {
+          "path": "node_modules/zustand/esm/vanilla.mjs",
+          "kind": "import-statement",
+          "original": "zustand/vanilla"
+        },
+        {
+          "path": "node_modules/zustand/esm/react.mjs",
+          "kind": "import-statement",
+          "original": "zustand/react"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/zustand/esm/vanilla/shallow.mjs": {
+      "bytes": 1652,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/zustand/esm/react/shallow.mjs": {
+      "bytes": 312,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/zustand/esm/vanilla/shallow.mjs",
+          "kind": "import-statement",
+          "original": "zustand/vanilla/shallow"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/zustand/esm/shallow.mjs": {
+      "bytes": 103,
+      "imports": [
+        {
+          "path": "node_modules/zustand/esm/vanilla/shallow.mjs",
+          "kind": "import-statement",
+          "original": "zustand/vanilla/shallow"
+        },
+        {
+          "path": "node_modules/zustand/esm/react/shallow.mjs",
+          "kind": "import-statement",
+          "original": "zustand/react/shallow"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@xyflow/react/dist/index.js": {
+      "bytes": 147176,
+      "imports": [
+        {
+          "path": "node_modules/react-compiler-runtime/dist/index.js",
+          "kind": "import-statement",
+          "original": "react-compiler-runtime"
+        },
+        {
+          "path": "node_modules/classcat/index.js",
+          "kind": "import-statement",
+          "original": "classcat"
+        },
+        {
+          "path": "node_modules/@xyflow/system/dist/index.js",
+          "kind": "import-statement",
+          "original": "@xyflow/system"
+        },
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/zustand/esm/index.mjs",
+          "kind": "import-statement",
+          "original": "zustand"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        },
+        {
+          "path": "node_modules/zustand/esm/shallow.mjs",
+          "kind": "import-statement",
+          "original": "zustand/shallow"
+        },
+        {
+          "path": "node_modules/zustand/esm/vanilla.mjs",
+          "kind": "import-statement",
+          "original": "zustand/vanilla"
+        },
+        {
+          "path": "node_modules/react-dom/index.js",
+          "kind": "import-statement",
+          "original": "react-dom"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@xyflow/react/dist/style.css": {
+      "bytes": 18296,
+      "imports": []
+    },
+    "src/v2/style.css": {
+      "bytes": 30743,
+      "imports": []
+    },
+    "src/v2/model.ts": {
+      "bytes": 6419,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/v2/context.ts": {
+      "bytes": 4408,
+      "imports": [
+        {
+          "path": "src/v2/engine.ts",
+          "kind": "import-statement",
+          "original": "./engine"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/anchors-ui.tsx": {
+      "bytes": 7507,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/v2/engine.ts",
+          "kind": "import-statement",
+          "original": "./engine"
+        },
+        {
+          "path": "src/v2/labels.ts",
+          "kind": "import-statement",
+          "original": "./labels"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/v2/layout.ts": {
+      "bytes": 8692,
+      "imports": [
+        {
+          "path": "src/v2/temporal.ts",
+          "kind": "import-statement",
+          "original": "./temporal"
+        },
+        {
+          "path": "src/v2/engine.ts",
+          "kind": "import-statement",
+          "original": "./engine"
+        },
+        {
+          "path": "src/v2/labels.ts",
+          "kind": "import-statement",
+          "original": "./labels"
+        }
+      ],
+      "format": "esm"
+    },
+    "samples/key.json": {
+      "bytes": 2926,
+      "imports": []
+    },
+    "src/v2/app.tsx": {
+      "bytes": 72173,
+      "imports": [
+        {
+          "path": "src/v2/dialogue-ui.tsx",
+          "kind": "import-statement",
+          "original": "./dialogue-ui"
+        },
+        {
+          "path": "src/v2/subjects.ts",
+          "kind": "import-statement",
+          "original": "./subjects"
+        },
+        {
+          "path": "src/v2/title-audit.ts",
+          "kind": "import-statement",
+          "original": "./title-audit"
+        },
+        {
+          "path": "samples/公开全剧.json",
+          "kind": "import-statement",
+          "original": "../../samples/公开全剧.json"
+        },
+        {
+          "path": "src/v2/workflow-ui.tsx",
+          "kind": "import-statement",
+          "original": "./workflow-ui"
+        },
+        {
+          "path": "src/v2/anchors.ts",
+          "kind": "import-statement",
+          "original": "./anchors"
+        },
+        {
+          "path": "samples/two-episodes.json",
+          "kind": "import-statement",
+          "original": "../../samples/two-episodes.json"
+        },
+        {
+          "path": "src/v2/replay-client.ts",
+          "kind": "import-statement",
+          "original": "./replay-client"
+        },
+        {
+          "path": "src/v2/refresh-view.ts",
+          "kind": "import-statement",
+          "original": "./refresh-view"
+        },
+        {
+          "path": "src/v2/edit-timeline.ts",
+          "kind": "import-statement",
+          "original": "./edit-timeline"
+        },
+        {
+          "path": "src/v2/editorial-ui.tsx",
+          "kind": "import-statement",
+          "original": "./editorial-ui"
+        },
+        {
+          "path": "src/v2/state-chat.tsx",
+          "kind": "import-statement",
+          "original": "./state-chat"
+        },
+        {
+          "path": "src/v2/timeline-board.tsx",
+          "kind": "import-statement",
+          "original": "./timeline-board"
+        },
+        {
+          "path": "src/v2/timeline.css",
+          "kind": "import-statement",
+          "original": "./timeline.css"
+        },
+        {
+          "path": "src/v2/series-ui.tsx",
+          "kind": "import-statement",
+          "original": "./series-ui"
+        },
+        {
+          "path": "src/v2/series.ts",
+          "kind": "import-statement",
+          "original": "./series"
+        },
+        {
+          "path": "src/v2/labels.ts",
+          "kind": "import-statement",
+          "original": "./labels"
+        },
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/react-dom/client.js",
+          "kind": "import-statement",
+          "original": "react-dom/client"
+        },
+        {
+          "path": "node_modules/@xyflow/react/dist/index.js",
+          "kind": "import-statement",
+          "original": "@xyflow/react"
+        },
+        {
+          "path": "node_modules/@xyflow/react/dist/style.css",
+          "kind": "import-statement",
+          "original": "@xyflow/react/dist/style.css"
+        },
+        {
+          "path": "src/v2/style.css",
+          "kind": "import-statement",
+          "original": "./style.css"
+        },
+        {
+          "path": "src/v2/model.ts",
+          "kind": "import-statement",
+          "original": "./model"
+        },
+        {
+          "path": "src/v2/engine.ts",
+          "kind": "import-statement",
+          "original": "./engine"
+        },
+        {
+          "path": "src/v2/context.ts",
+          "kind": "import-statement",
+          "original": "./context"
+        },
+        {
+          "path": "src/v2/anchors-ui.tsx",
+          "kind": "import-statement",
+          "original": "./anchors-ui"
+        },
+        {
+          "path": "src/v2/layout.ts",
+          "kind": "import-statement",
+          "original": "./layout"
+        },
+        {
+          "path": "src/v2/labels.ts",
+          "kind": "import-statement",
+          "original": "./labels"
+        },
+        {
+          "path": "samples/key.json",
+          "kind": "import-statement",
+          "original": "../../samples/key.json"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "build/app.js.LEGAL.txt": {
+      "imports": [],
+      "exports": [],
+      "inputs": {},
+      "bytes": 1881
+    },
+    "build/app.js": {
+      "imports": [],
+      "exports": [],
+      "entryPoint": "src/v2/app.tsx",
+      "cssBundle": "build/app.css",
+      "inputs": {
+        "node_modules/react/cjs/react.production.js": {
+          "bytesInOutput": 8014
+        },
+        "node_modules/react/index.js": {
+          "bytesInOutput": 51
+        },
+        "node_modules/react/cjs/react-jsx-runtime.production.js": {
+          "bytesInOutput": 364
+        },
+        "node_modules/react/jsx-runtime.js": {
+          "bytesInOutput": 51
+        },
+        "node_modules/react-dom/cjs/react-dom.production.js": {
+          "bytesInOutput": 3666
+        },
+        "node_modules/react-dom/index.js": {
+          "bytesInOutput": 253
+        },
+        "node_modules/scheduler/cjs/scheduler.production.js": {
+          "bytesInOutput": 3662
+        },
+        "node_modules/scheduler/index.js": {
+          "bytesInOutput": 51
+        },
+        "node_modules/react-dom/cjs/react-dom-client.production.js": {
+          "bytesInOutput": 205803
+        },
+        "node_modules/react-dom/client.js": {
+          "bytesInOutput": 253
+        },
+        "node_modules/react-compiler-runtime/dist/index.js": {
+          "bytesInOutput": 5459
+        },
+        "src/v2/dialogue-ui.tsx": {
+          "bytesInOutput": 5058
+        },
+        "src/v2/dialogue.ts": {
+          "bytesInOutput": 1742
+        },
+        "src/v2/labels.ts": {
+          "bytesInOutput": 4380
+        },
+        "src/v2/subjects.ts": {
+          "bytesInOutput": 2219
+        },
+        "src/v2/title-audit.ts": {
+          "bytesInOutput": 453
+        },
+        "samples/公开全剧.json": {
+          "bytesInOutput": 3668530
+        },
+        "src/v2/workflow-ui.tsx": {
+          "bytesInOutput": 7124
+        },
+        "src/v2/deadline.ts": {
+          "bytesInOutput": 317
+        },
+        "src/v2/edit-timeline.ts": {
+          "bytesInOutput": 9601
+        },
+        "src/v2/dependencies.ts": {
+          "bytesInOutput": 2143
+        },
+        "src/v2/anchors.ts": {
+          "bytesInOutput": 3020
+        },
+        "src/v2/core.ts": {
+          "bytesInOutput": 20433
+        },
+        "src/v2/actions.ts": {
+          "bytesInOutput": 2580
+        },
+        "src/v2/reviews.ts": {
+          "bytesInOutput": 1369
+        },
+        "samples/two-episodes.json": {
+          "bytesInOutput": 2861
+        },
+        "src/v2/replay-client.ts": {
+          "bytesInOutput": 62089
+        },
+        "src/v2/refresh-view.ts": {
+          "bytesInOutput": 935
+        },
+        "src/v2/editorial-ui.tsx": {
+          "bytesInOutput": 12601
+        },
+        "src/v2/state-chat.tsx": {
+          "bytesInOutput": 12229
+        },
+        "src/v2/state-chat.css": {
+          "bytesInOutput": 0
+        },
+        "src/v2/timeline-board.tsx": {
+          "bytesInOutput": 13269
+        },
+        "src/v2/timeline.css": {
+          "bytesInOutput": 0
+        },
+        "src/v2/series-ui.tsx": {
+          "bytesInOutput": 18459
+        },
+        "src/v2/coverage.ts": {
+          "bytesInOutput": 637
+        },
+        "src/v2/series.ts": {
+          "bytesInOutput": 10218
+        },
+        "src/v2/temporal.ts": {
+          "bytesInOutput": 1769
+        },
+        "src/v2/provenance.ts": {
+          "bytesInOutput": 2192
+        },
+        "src/v2/engine.ts": {
+          "bytesInOutput": 7297
+        },
+        "src/v2/global-engine.ts": {
+          "bytesInOutput": 9078
+        },
+        "src/v2/management.ts": {
+          "bytesInOutput": 8979
+        },
+        "src/v2/app.tsx": {
+          "bytesInOutput": 73945
+        },
+        "node_modules/@xyflow/react/dist/index.js": {
+          "bytesInOutput": 132779
+        },
+        "node_modules/classcat/index.js": {
+          "bytesInOutput": 212
+        },
+        "node_modules/d3-dispatch/dist/d3-dispatch.mjs": {
+          "bytesInOutput": 1540
+        },
+        "node_modules/d3-selection/dist/d3-selection.mjs": {
+          "bytesInOutput": 12981
+        },
+        "node_modules/d3-drag/dist/d3-drag.mjs": {
+          "bytesInOutput": 3688
+        },
+        "node_modules/d3-color/dist/d3-color.mjs": {
+          "bytesInOutput": 10229
+        },
+        "node_modules/d3-interpolate/dist/d3-interpolate.mjs": {
+          "bytesInOutput": 6274
+        },
+        "node_modules/d3-timer/dist/d3-timer.mjs": {
+          "bytesInOutput": 1420
+        },
+        "node_modules/d3-ease/dist/d3-ease.mjs": {
+          "bytesInOutput": 1562
+        },
+        "node_modules/d3-transition/dist/d3-transition.mjs": {
+          "bytesInOutput": 10967
+        },
+        "node_modules/d3-zoom/dist/d3-zoom.mjs": {
+          "bytesInOutput": 9241
+        },
+        "node_modules/@xyflow/system/dist/index.js": {
+          "bytesInOutput": 52544
+        },
+        "node_modules/zustand/esm/vanilla.mjs": {
+          "bytesInOutput": 320
+        },
+        "node_modules/zustand/esm/react.mjs": {
+          "bytesInOutput": 215
+        },
+        "node_modules/zustand/esm/vanilla/shallow.mjs": {
+          "bytesInOutput": 713
+        },
+        "node_modules/zustand/esm/shallow.mjs": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@xyflow/react/dist/style.css": {
+          "bytesInOutput": 0
+        },
+        "src/v2/style.css": {
+          "bytesInOutput": 0
+        },
+        "src/v2/model.ts": {
+          "bytesInOutput": 129
+        },
+        "src/v2/context.ts": {
+          "bytesInOutput": 3779
+        },
+        "src/v2/anchors-ui.tsx": {
+          "bytesInOutput": 8474
+        },
+        "src/v2/layout.ts": {
+          "bytesInOutput": 6346
+        },
+        "samples/key.json": {
+          "bytesInOutput": 1961
+        }
+      },
+      "bytes": 4459183
+    },
+    "build/app.css": {
+      "imports": [],
+      "inputs": {
+        "src/v2/state-chat.css": {
+          "bytesInOutput": 3682
+        },
+        "src/v2/timeline.css": {
+          "bytesInOutput": 7456
+        },
+        "node_modules/@xyflow/react/dist/style.css": {
+          "bytesInOutput": 15121
+        },
+        "src/v2/style.css": {
+          "bytesInOutput": 29999
+        }
+      },
+      "bytes": 56259
+    }
+  }
+}
