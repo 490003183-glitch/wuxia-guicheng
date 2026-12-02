@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 4,
+  "story": {
+    "title": "跨集验证 · 钥匙交接与开门（演示）",
+    "version": "通用验证案例",
+    "sources": [
+      {
+        "id": "KEYSRC",
+        "name": "钥匙案例.txt",
+        "text": "场01 钥匙与门\n阿宁把钥匙交给小禾。\n小禾用钥匙打开门。",
+        "sha256": "669b9f0ffa0aebd19db4d3bd8312bf462b24700f174ccb5a8c552cdbac52065b"
+      }
+    ],
+    "entities": [
+      {
+        "id": "A",
+        "name": "阿宁",
+        "type": "人物"
+      },
+      {
+        "id": "B",
+        "name": "小禾",
+        "type": "人物"
+      },
+      {
+        "id": "KEY",
+        "name": "钥匙",
+        "type": "物件"
+      },
+      {
+        "id": "DOOR",
+        "name": "门",
+        "type": "设备"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "SC1",
+        "title": "场01 钥匙与门",
+        "order": 1,
+        "timeRelation": "明确先后",
+        "episodeId": "EP01",
+        "registration": {
+          "status": "partial",
+          "reason": "旧项目迁移；尚未确认整场标注覆盖完整"
+        }
+      },
+      {
+        "id": "SC2",
+        "title": "场01 第二集门前",
+        "order": 2,
+        "timeRelation": "明确先后",
+        "episodeId": "EP02",
+        "registration": {
+          "status": "partial",
+          "reason": "旧项目迁移；尚未确认整场标注覆盖完整"
+        }
+      }
+    ],
+    "initialFacts": [
+      {
+        "entityId": "KEY",
+        "field": "holder",
+        "value": "A",
+        "status": "known"
+      },
+      {
+        "entityId": "DOOR",
+        "field": "open",
+        "value": false,
+        "status": "known"
+      }
+    ],
+    "events": [
+      {
+        "id": "K01",
+        "title": "阿宁将钥匙交给小禾",
+        "sceneId": "SC1",
+        "order": 1,
+        "participants": [
+          "A",
+          "B",
+          "KEY"
+        ],
+        "kind": "转交",
+        "layer": "正文",
+        "confidence": "annotated",
+        "conditions": [
+          {
+            "entityId": "KEY",
+            "field": "holder",
+            "op": "eq",
+            "value": "A",
+            "label": "转交者须持有钥匙"
+          }
+        ],
+        "effects": [
+          {
+            "entityId": "KEY",
+            "field": "holder",
+            "value": "B",
+            "op": "set",
+            "dependsOn": [
+              0
+            ]
+          }
+        ],
+        "anchor": {
+          "sourceId": "KEYSRC",
+          "start": 2,
+          "end": 2,
+          "quote": "阿宁把钥匙交给小禾。"
+        },
+        "storyTime": "先"
+      },
+      {
+        "id": "K02",
+        "title": "小禾用钥匙开门",
+        "sceneId": "SC2",
+        "order": 2,
+        "participants": [
+          "B",
+          "KEY",
+          "DOOR"
+        ],
+        "kind": "开门",
+        "layer": "正文",
+        "confidence": "annotated",
+        "conditions": [
+          {
+            "entityId": "KEY",
+            "field": "holder",
+            "op": "eq",
+            "value": "B",
+            "label": "小禾开门前须持钥匙"
+          }
+        ],
+        "effects": [
+          {
+            "entityId": "DOOR",
+            "field": "open",
+            "value": true,
+            "op": "set",
+            "dependsOn": [
+              0
+            ]
+          }
+        ],
+        "after": [
+          "K01"
+        ],
+        "anchor": {
+          "sourceId": "KEYSRC",
+          "start": 3,
+          "end": 3,
+          "quote": "小禾用钥匙打开门。"
+        },
+        "storyTime": "后"
+      }
+    ],
+    "constraints": [],
+    "manualFindings": [],
+    "relations": [],
+    "triage": {},
+    "userAnchors": [],
+    "timePolicy": "partial-order",
+    "episodes": [
+      {
+        "id": "EP01",
+        "title": "第一集 · 交接",
+        "order": 1
+      },
+      {
+        "id": "EP02",
+        "title": "第二集 · 开门",
+        "order": 2
+      }
+    ]
+  },
+  "view": {
+    "sceneId": "SC1",
+    "basis": "presentation",
+    "expanded": [],
+    "offsets": {},
+    "selected": "",
+    "viewport": {
+      "x": 70,
+      "y": 150,
+      "zoom": 0.85
+    },
+    "showCausal": false
+  },
+  "creative": {},
+  "metrics": [],
+  "migration": {
+    "from": 1,
+    "legacyLayout": {}
+  },
+  "projectId": "PDEMO_TWO_EPISODES",
+  "revisions": []
+}
