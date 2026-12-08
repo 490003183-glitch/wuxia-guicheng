@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "check": "tsc --noEmit",
-    "test": "node --test tests/edit-timeline.test.cjs",
+    "test": "node --test tests/edit-timeline.test.cjs tests/retire-events.test.cjs",
     "pretest": "node -e \"require('node:fs').mkdirSync('tmp',{recursive:true})\""
   },
   "dependencies": {
