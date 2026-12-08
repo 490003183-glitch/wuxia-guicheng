@@ -1327,6 +1327,27 @@ function manage(p, request) {
       n.story.manualFindings = n.story.manualFindings.filter((f) => !references(f).some((id) => ids.has(id)));
       n.story.events = n.story.events.filter((e) => !ids.has(e.id));
       n.story.scenes = n.story.scenes.filter((s) => s.id !== scene.id);
+    } else if (op.op === "retireEvents") {
+      const ids = new Set(Array.isArray(op.eventIds) ? op.eventIds.filter((id) => typeof id === "string" && id) : []);
+      if (!op.episodeId || !ids.size) throw Error("\u4F5C\u8005\u5220\u9664\u4E8B\u4EF6\u9700\u8981\u96C6 ID \u4E0E\u4E8B\u4EF6 ID \u5217\u8868");
+      const sceneIds = new Set(n.story.scenes.filter((s) => s.episodeId === op.episodeId).map((s) => s.id));
+      const targets = n.story.events.filter((e) => ids.has(e.id));
+      if (targets.length !== ids.size || targets.some((e) => !sceneIds.has(e.sceneId))) throw Error("\u5220\u9664\u7684\u4E8B\u4EF6\u987B\u5168\u90E8\u5B58\u5728\u4E14\u5C5E\u4E8E\u6307\u5B9A\u96C6");
+      const references = (record) => [...record.eventIds || [], ...record.eventId ? [record.eventId] : []];
+      const outside = n.story.events.filter((e) => !ids.has(e.id));
+      if (outside.some((e) => [...e.after || [], ...e.temporal?.after || [], ...e.temporal?.simultaneous || [], ...(e.openLoops || []).map((loop) => loop.closedBy), ...e.editTiming?.dialogueSpan || [], e.editTiming?.alignTo].some((id) => id && ids.has(id))) || (n.story.userAnchors || []).some((a) => ids.has(a.eventId)) || (n.story.coverage || []).some((c) => c.primaryUnits.some((u) => u.eventIds.some((id) => ids.has(id)))) || (n.story.reviews || []).some((r) => r.eventIds.some((id) => ids.has(id))) || n.story.constraints.some((c) => [...c.eventIds || [], ...c.sequence || []].some((id) => ids.has(id))) || n.story.manualFindings.some((f) => references(f).some((id) => ids.has(id)) && references(f).some((id) => !ids.has(id)))) throw Error("\u5F85\u5220\u9664\u4E8B\u4EF6\u4ECD\u88AB\u5176\u4ED6\u5185\u5BB9\u5F15\u7528\uFF0C\u8BF7\u5148\u6838\u5BF9");
+      n.story.manualFindings = n.story.manualFindings.filter((f) => !references(f).some((id) => ids.has(id)));
+      n.story.events = outside;
+      const entityIds = new Set(Array.isArray(op.entityIds) ? op.entityIds : []);
+      for (const entityId of entityIds) {
+        const used = n.story.events.some((e) => [...e.participants, ...e.subjectIds || [], ...e.conditions.map((c) => c.entityId), ...e.effects.map((f) => f.entityId), e.dialogue?.speakerId, ...e.dialogue?.addresseeIds || [], ...e.dialogue?.heardByIds || [], e.audience?.entityId].includes(entityId)) || (n.story.userAnchors || []).some((a) => a.entityId === entityId) || (n.story.initialFacts || []).some((f) => f.entityId === entityId) || n.story.relations.some((r) => r.from === entityId || r.to === entityId) || JSON.stringify(n.story.constraints).includes('"' + entityId + '"');
+        if (used || !n.story.entities.some((e) => e.id === entityId)) throw Error("\u5BF9\u8C61\u4E0D\u5B58\u5728\u6216\u4ECD\u88AB\u5F15\u7528\uFF0C\u4E0D\u80FD\u968F\u4E8B\u4EF6\u5220\u9664\uFF1A" + entityId);
+      }
+      n.story.entities = n.story.entities.filter((e) => !entityIds.has(e.id));
+    } else if (op.op === "updateScene") {
+      const scene = n.story.scenes.find((s) => s.id === op.sceneId);
+      if (!scene || !op.changes || !Object.keys(op.changes).length || Object.keys(op.changes).some((k) => !["title", "timeRelation"].includes(k)) || Object.values(op.changes).some((v) => typeof v !== "string" || !v.trim())) throw Error("\u4FEE\u6539\u573A\u6B21\u9700\u8981\u6709\u6548\u573A\u6B21 ID \u548C\u975E\u7A7A\u6807\u9898\u6216\u65F6\u95F4\u5173\u7CFB");
+      Object.assign(scene, copy(op.changes));
     } else if (op.op === "assignScene") {
       const s = n.story.scenes.find((s2) => s2.id === op.sceneId);
       if (!s) throw Error("\u573A\u6B21\u4E0D\u5B58\u5728");

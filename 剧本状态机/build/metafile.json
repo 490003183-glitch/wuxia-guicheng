@@ -79,7 +79,7 @@
       "format": "esm"
     },
     "samples/公开全剧.json": {
-      "bytes": 2486055,
+      "bytes": 2669375,
       "imports": []
     },
     "src/v2/deadline.ts": {
@@ -445,7 +445,7 @@
       "format": "esm"
     },
     "src/v2/management.ts": {
-      "bytes": 9214,
+      "bytes": 12271,
       "imports": [
         {
           "path": "src/v2/subjects.ts",
@@ -1154,7 +1154,7 @@
           "bytesInOutput": 453
         },
         "samples/公开全剧.json": {
-          "bytesInOutput": 3668530
+          "bytesInOutput": 3972190
         },
         "src/v2/workflow-ui.tsx": {
           "bytesInOutput": 7124
@@ -1226,7 +1226,7 @@
           "bytesInOutput": 9078
         },
         "src/v2/management.ts": {
-          "bytesInOutput": 8979
+          "bytesInOutput": 11599
         },
         "src/v2/app.tsx": {
           "bytesInOutput": 73945
@@ -1265,7 +1265,7 @@
           "bytesInOutput": 9241
         },
         "node_modules/@xyflow/system/dist/index.js": {
-          "bytesInOutput": 52544
+          "bytesInOutput": 52542
         },
         "node_modules/zustand/esm/vanilla.mjs": {
           "bytesInOutput": 320
@@ -1301,7 +1301,7 @@
           "bytesInOutput": 1961
         }
       },
-      "bytes": 4459183
+      "bytes": 4765461
     },
     "build/app.css": {
       "imports": [],
