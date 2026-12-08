@@ -37,6 +37,37 @@ export function manage(p:Project,request:any):Project{
    n.story.events=n.story.events.filter(e=>!ids.has(e.id));
    n.story.scenes=n.story.scenes.filter(s=>s.id!==scene.id);
   }
+  else if(op.op==='retireEvents'){
+   // 作者明确删除已登记事件：节点历史由存储层记录删除版本，旧来源保留；只删除指定集内且无外部引用的事件。
+   const ids=new Set<string>(Array.isArray(op.eventIds)?op.eventIds.filter((id:unknown)=>typeof id==='string'&&id):[]);
+   if(!op.episodeId||!ids.size)throw Error('作者删除事件需要集 ID 与事件 ID 列表');
+   const sceneIds=new Set(n.story.scenes.filter(s=>s.episodeId===op.episodeId).map(s=>s.id));
+   const targets=n.story.events.filter(e=>ids.has(e.id));
+   if(targets.length!==ids.size||targets.some(e=>!sceneIds.has(e.sceneId)))throw Error('删除的事件须全部存在且属于指定集');
+   const references=(record:{eventId?:string;eventIds?:string[]})=>[...(record.eventIds||[]),...(record.eventId?[record.eventId]:[])];
+   const outside=n.story.events.filter(e=>!ids.has(e.id));
+   if(outside.some(e=>[...(e.after||[]),...(e.temporal?.after||[]),...(e.temporal?.simultaneous||[]),...(e.openLoops||[]).map(loop=>loop.closedBy),...(e.editTiming?.dialogueSpan||[]),e.editTiming?.alignTo].some(id=>id&&ids.has(id)))||
+      (n.story.userAnchors||[]).some(a=>ids.has(a.eventId))||
+      (n.story.coverage||[]).some(c=>c.primaryUnits.some(u=>u.eventIds.some(id=>ids.has(id))))||
+      (n.story.reviews||[]).some(r=>r.eventIds.some(id=>ids.has(id)))||
+      n.story.constraints.some(c=>[...(c.eventIds||[]),...(c.sequence||[])].some(id=>ids.has(id)))||
+      n.story.manualFindings.some(f=>references(f).some(id=>ids.has(id))&&references(f).some(id=>!ids.has(id))))throw Error('待删除事件仍被其他内容引用，请先核对');
+   n.story.manualFindings=n.story.manualFindings.filter(f=>!references(f).some(id=>ids.has(id)));
+   n.story.events=outside;
+   const entityIds=new Set<string>(Array.isArray(op.entityIds)?op.entityIds:[]);
+   for(const entityId of entityIds){
+    const used=n.story.events.some(e=>[...e.participants,...(e.subjectIds||[]),...e.conditions.map(c=>c.entityId),...e.effects.map(f=>f.entityId),e.dialogue?.speakerId,...(e.dialogue?.addresseeIds||[]),...(e.dialogue?.heardByIds||[]),e.audience?.entityId].includes(entityId))||
+     (n.story.userAnchors||[]).some(a=>a.entityId===entityId)||(n.story.initialFacts||[]).some(f=>f.entityId===entityId)||
+     n.story.relations.some(r=>r.from===entityId||r.to===entityId)||JSON.stringify(n.story.constraints).includes('"'+entityId+'"');
+    if(used||!n.story.entities.some(e=>e.id===entityId))throw Error('对象不存在或仍被引用，不能随事件删除：'+entityId);
+   }
+   n.story.entities=n.story.entities.filter(e=>!entityIds.has(e.id));
+  }
+  else if(op.op==='updateScene'){
+   const scene=n.story.scenes.find(s=>s.id===op.sceneId);
+   if(!scene||!op.changes||!Object.keys(op.changes).length||Object.keys(op.changes).some(k=>!['title','timeRelation'].includes(k))||Object.values(op.changes).some(v=>typeof v!=='string'||!v.trim()))throw Error('修改场次需要有效场次 ID 和非空标题或时间关系');
+   Object.assign(scene,copy(op.changes));
+  }
   else if(op.op==='assignScene'){const s=n.story.scenes.find(s=>s.id===op.sceneId);if(!s)throw Error('场次不存在');s.episodeId=op.episodeId;}
   else if(op.op==='coverage'){const s=n.story.scenes.find(s=>s.id===op.sceneId);if(!s)throw Error('场次不存在');s.registration={status:op.status,reason:request.reason};}
   else if(op.op==='sceneTiming'){const s=n.story.scenes.find(s=>s.id===op.sceneId);if(!s)throw Error('场次不存在');if(op.timing===null)delete s.editDuration;else if(op.timing)s.editDuration=copy(op.timing);else throw Error('请填写场次时长或用 null 清除');}
