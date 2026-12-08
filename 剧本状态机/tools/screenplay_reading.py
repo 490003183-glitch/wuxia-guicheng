@@ -331,7 +331,7 @@ def reading_documents(project, baselines):
             sections.append(heading+'\n\n'+reading_timeline(transcript,scene_titles,names,editorial))
         budgets = [f"- {one_line(s['title'])} · {TIME_BASIS[s['editDuration']['basis']]} {s['editDuration']['seconds']} 秒"
                    + (' · '+one_line(s['editDuration']['note']) if s['editDuration'].get('note') else '')
-                   for s in story['scenes'] if s['episodeId'] == eid and s.get('editDuration')]
+                   for s in sorted(story['scenes'], key=lambda s: (s.get('order', 0), s['id'])) if s['episodeId'] == eid and s.get('editDuration')]
         if budgets:
             sections.append('## 已登记场次时长\n\n'+'\n'.join(budgets))
         notes = []
